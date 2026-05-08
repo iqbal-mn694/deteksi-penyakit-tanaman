@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/agronomist/mendong#"
+     xml:base="http://www.semanticweb.org/agronomist/mendong"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+     
+    <owl:Ontology rdf:about="http://www.semanticweb.org/agronomist/mendong"/>
+
+    <!-- ========================================== -->
+    <!-- OBJECT PROPERTIES (Relasi / Hubungan)      -->
+    <!-- ========================================== -->
+    <owl:ObjectProperty rdf:about="#memiliki_gejala">
+        <rdfs:domain rdf:resource="#Penyakit"/>
+        <rdfs:range rdf:resource="#Gejala"/>
+    </owl:ObjectProperty>
+    
+    <owl:ObjectProperty rdf:about="#memiliki_saran">
+        <rdfs:domain rdf:resource="#Penyakit"/>
+        <rdfs:range rdf:resource="#Rekomendasi"/>
+    </owl:ObjectProperty>
+
+    <!-- ========================================== -->
+    <!-- CLASSES (Kategori Utama)                   -->
+    <!-- ========================================== -->
+    <owl:Class rdf:about="#Gejala"/>
+    <owl:Class rdf:about="#Penyakit"/>
+    <owl:Class rdf:about="#Rekomendasi"/>
+
+    <!-- ========================================== -->
+    <!-- INDIVIDUALS: DATA GEJALA                   -->
+    <!-- ========================================== -->
+    <owl:NamedIndividual rdf:about="#Bercak_Coklat">
+        <rdf:type rdf:resource="#Gejala"/>
+    </owl:NamedIndividual>
+    
+    <owl:NamedIndividual rdf:about="#Daun_Menguning">
+        <rdf:type rdf:resource="#Gejala"/>
+    </owl:NamedIndividual>
+    
+    <owl:NamedIndividual rdf:about="#Batang_Lembek_Berdair">
+        <rdf:type rdf:resource="#Gejala"/>
+    </owl:NamedIndividual>
+    
+    <owl:NamedIndividual rdf:about="#Akar_Membusuk">
+        <rdf:type rdf:resource="#Gejala"/>
+    </owl:NamedIndividual>
+    
+    <owl:NamedIndividual rdf:about="#Pertumbuhan_Kerdil">
+        <rdf:type rdf:resource="#Gejala"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#Bercak_Karat_Oranye">
+        <rdf:type rdf:resource="#Gejala"/>
+    </owl:NamedIndividual>
+
+    <!-- ========================================== -->
+    <!-- INDIVIDUALS: DATA REKOMENDASI (SOLUSI)     -->
+    <!-- ========================================== -->
+    <owl:NamedIndividual rdf:about="#Gunakan_Fungisida_Tembaga_Maks_2_Dosis">
+        <rdf:type rdf:resource="#Rekomendasi"/>
+    </owl:NamedIndividual>
+    
+    <owl:NamedIndividual rdf:about="#Perbaiki_Sistem_Drainase_Lahan_Gambut">
+        <rdf:type rdf:resource="#Rekomendasi"/>
+    </owl:NamedIndividual>
+    
+    <owl:NamedIndividual rdf:about="#Cabut_dan_Bakar_Tanaman_Terinfeksi">
+        <rdf:type rdf:resource="#Rekomendasi"/>
+    </owl:NamedIndividual>
+
+    <!-- ========================================== -->
+    <!-- INDIVIDUALS: DATA PENYAKIT & INFERENSINYA  -->
+    <!-- ========================================== -->
+    
+    <!-- Penyakit 1: Hawar Daun (Blight) -->
+    <owl:NamedIndividual rdf:about="#Hawar_Daun">
+        <rdf:type rdf:resource="#Penyakit"/>
+        <!-- Pemetaan Gejalanya -->
+        <memiliki_gejala rdf:resource="#Bercak_Coklat"/>
+        <memiliki_gejala rdf:resource="#Daun_Menguning"/>
+        <!-- Pemetaan Solusinya -->
+        <memiliki_saran rdf:resource="#Gunakan_Fungisida_Tembaga_Maks_2_Dosis"/>
+        <memiliki_saran rdf:resource="#Cabut_dan_Bakar_Tanaman_Terinfeksi"/>
+    </owl:NamedIndividual>
+
+    <!-- Penyakit 2: Busuk Pangkal Batang -->
+    <owl:NamedIndividual rdf:about="#Busuk_Pangkal_Batang">
+        <rdf:type rdf:resource="#Penyakit"/>
+        <memiliki_gejala rdf:resource="#Batang_Lembek_Berdair"/>
+        <memiliki_gejala rdf:resource="#Akar_Membusuk"/>
+        <memiliki_gejala rdf:resource="#Pertumbuhan_Kerdil"/>
+        <memiliki_saran rdf:resource="#Perbaiki_Sistem_Drainase_Lahan_Gambut"/>
+    </owl:NamedIndividual>
+
+    <!-- Penyakit 3: Karat Daun -->
+    <owl:NamedIndividual rdf:about="#Karat_Daun">
+        <rdf:type rdf:resource="#Penyakit"/>
+        <memiliki_gejala rdf:resource="#Bercak_Karat_Oranye"/>
+        <memiliki_gejala rdf:resource="#Daun_Menguning"/>
+        <memiliki_saran rdf:resource="#Cabut_dan_Bakar_Tanaman_Terinfeksi"/>
+    </owl:NamedIndividual>
+
+</rdf:RDF>

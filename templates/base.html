@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MendongAI{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-[#f8fafc] min-h-screen flex flex-col lg:flex-row">
+  <aside class="w-full lg:w-72 bg-white border-r border-slate-200 p-8 flex flex-col">
+    <div class="flex items-center gap-3 mb-12">
+      <div class="bg-emerald-600 p-2 rounded-xl shadow-lg shadow-emerald-100 text-white">
+        <i class="fas fa-leaf text-xl"></i>
+      </div>
+    </div>
+
+    <nav class="space-y-2">
+      <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Navigasi</p>
+      <a href="/" class="flex items-center gap-3 p-3 {% if request.path == '/' %}bg-emerald-50 text-emerald-700 font-semibold rounded-xl border-l-4 border-emerald-600{% else %}text-slate-500 hover:bg-slate-50 rounded-xl transition-all{% endif %}">
+        <i class="fas fa-microscope"></i> Diagnosis
+      </a>
+      <a href="/basis-pengetahuan" class="flex items-center gap-3 p-3 {% if request.path == '/basis-pengetahuan' %}bg-emerald-50 text-emerald-700 font-semibold rounded-xl border-l-4 border-emerald-600{% else %}text-slate-500 hover:bg-slate-50 rounded-xl transition-all{% endif %}">
+        <i class="fas fa-database"></i> Basis Pengetahuan
+      </a>
+    </nav>
+  </aside>
+
+  <main class="flex-1 p-6 lg:p-12 overflow-y-auto">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

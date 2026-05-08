@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="mb-10">
+  <h2 class="text-3xl font-bold text-slate-800 tracking-tighter">Diagnosa Semantik</h2>
+  <p class="text-slate-500 italic">Analisis kesehatan tanaman Mendong</p>
+</header>
+<div class="grid lg:grid-cols-12 gap-10">
+  <section class="lg:col-span-5 bg-white p-8 rounded-3xl border border-slate-200">
+    <h3 class="text-xs font-bold uppercase text-slate-400 mb-6 tracking-widest">Input Gejala</h3>
+    <div class="space-y-3">
+      {% for symptom in symptoms %}
+      <label class="flex items-center p-4 rounded-2xl border border-slate-50 bg-slate-50/50 hover:bg-white hover:border-emerald-200 cursor-pointer transition-all">
+        <input type="checkbox" value="{{ symptom }}" class="symptom-checkbox w-5 h-5 text-emerald-600">
+        <span class="ml-4 text-slate-600 font-medium">{{ symptom }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <button onclick="performDiagnosis()" class="w-full mt-8 bg-slate-900 text-white font-bold py-4 rounded-2xl hover:bg-emerald-600 transition-all">Analisis Sekarang</button>
+    </section>
+
+    <section class="lg:col-span-7">
+      <div id="state-empty" class="h-full flex flex-col items-center justify-center border-2 border-dashed rounded-3xl p-12 text-slate-400">Pilih gejala untuk memulai diagnosa.</div>
+      <div id="state-result" class="hidden bg-white rounded-3xl shadow-lg border overflow-hidden">
+        <div class="bg-gradient-to-br from-emerald-600 to-teal-800 p-10 text-white">
+          <h3 id="res-name" class="text-4xl font-black uppercase italic">--</h3>
+          <p class="mt-4 text-xs font-bold opacity-80 uppercase tracking-widest">Kecocokan: <span id="res-score">0</span>%</p>
+        </div>
+        <div class="p-10"><h4 class="font-bold mb-4 italic">Saran Penanganan:</h4><ul id="res-list" class="space-y-3 text-slate-600 text-sm"></ul></div>
+      </div>
+    </section>
+</div>
+{% endblock %}
+{% block extra_scripts %}<script src="{{ url_for('static', filename='js/diagnosis.js') }}"></script>{% endblock %}

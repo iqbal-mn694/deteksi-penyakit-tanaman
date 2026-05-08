@@ -1,7 +1,7 @@
 
-# Wordnalyst Project
+# Deteksi Penyakit Tanaman Mendong Project
 
-This is a simple Django projec.
+This is a project for detection Mendong plant disease
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ Follow these steps to set up the project:
 Clone this repository to your local machine:
 
 ```bash
-git clone https://github.com/iqbal-mn694/wordnalyst.git
+git clone https://github.com/iqbal-mn694/deteksi-penyakit-tanaman.git
 ```
 
 ### 2. Set up a virtual environment
@@ -28,20 +28,20 @@ git clone https://github.com/iqbal-mn694/wordnalyst.git
 Navigate to the project directory and create a virtual environment:
 
 ```bash
-cd wordnalyst
-python -m venv venv
+cd deteksi-penyakit-tanaman
+python -m venv .venv
 ```
 
 ### 3. Activate the virtual environment
 
 For **Windows**:
 ```bash
-.venv\Scripts\ctivate
+.venv\Scripts\activate
 ```
 
 For **macOS/Linux**:
 ```bash
-source venv/bin/activate
+source .venv/bin/activate
 ```
 
 ### 4. Install the required dependencies
@@ -52,40 +52,21 @@ Install the project dependencies using `pip`:
 pip install -r requirements.txt
 ```
 
-### 5. Apply migrations
-
-Run the following command to apply database migrations:
-
-```bash
-python manage.py migrate
-```
-
-### 6. Create a superuser (optional)
-
-To create an admin superuser to access the Django admin interface, run:
-
-```bash
-python manage.py createsuperuser
-```
-
-Follow the prompts to create your admin user.
-
-### 7. Run the development server
+### 6. Run the development server
 
 To start the development server, run:
 
 ```bash
-python manage.py runserver
+python app.py
 ```
 
-Now, you can access the Django application at `http://127.0.0.1:8000`.
+Now, you can access the Flask application at `http://127.0.0.1:5000`.
 
 ## Usage
 
 Once the server is running, you can:
 
-- Access the Django admin panel by visiting `http://127.0.0.1:8000/admin/` (use the superuser credentials you created).
-- Begin developing your Django application by modifying the views, models, and templates as needed.
+- Access the project by visiting `http://127.0.0.1:5000`.
 
 ## Contributing
 
@@ -97,7 +78,3 @@ If you'd like to contribute to this project, feel free to fork the repository an
 4. Commit your changes (`git commit -m 'Add new feature'`)
 5. Push to the branch (`git push origin feature-branch`)
 6. Create a pull request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
